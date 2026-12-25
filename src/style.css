@@ -272,3 +272,9 @@ textarea { min-width: 0; width: 100%; resize: vertical; border: 1px solid #2e405
   .search input, .toolbar .select select { min-height: 37px; }
   .checkbox-hit { min-width: 25px; }
 }
+
+/* A genuine 320 px viewport gets two compact rows, not document overflow. */
+@media (max-width: 360px) {
+  .top-inner { flex-wrap: wrap; padding-block: 8px; }
+  .top-actions { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
+}

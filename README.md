@@ -1,5 +1,7 @@
 <div align="center">
 
+**[Open the app online →](https://oncillaa.github.io/apps/rowscope/)** · [Downloads](https://github.com/Oncillaa/rowscope/releases)
+
 <img src="docs/banner.svg" width="100%" alt="RowScope · A local workbench for CSV files">
 
 [Русский](README.ru.md) · [Run locally](#run-locally) · [Mobile screenshot](docs/mobile.png) · [MIT](LICENSE)

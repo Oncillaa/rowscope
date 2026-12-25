@@ -1,7 +1,7 @@
 // Cache only the versioned static app shell. CSV inputs stay in tab memory.
 const base = new URL('./', self.location.href);
 const namespace = `rowscope@${base.pathname}:`;
-const version = namespace + '0.1.0-r1';
+const version = namespace + '0.1.0-r2';
 const index = new URL('index.html', base).href;
 const staticUrls = new Set([
   'index.html', 'src/style.css', 'src/app.js', 'src/csv.js', 'src/demo.js', 'src/i18n.js',

@@ -1,5 +1,7 @@
 <div align="center">
 
+**[Открыть приложение онлайн →](https://oncillaa.github.io/apps/rowscope/)** · [Скачать](https://github.com/Oncillaa/rowscope/releases)
+
 <img src="docs/banner.svg" width="100%" alt="RowScope · Локальная рабочая область для CSV">
 
 [English](README.md) · [Запуск](#запуск) · [Мобильный скриншот](docs/mobile.png) · [MIT](LICENSE)
