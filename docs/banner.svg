@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="title description">
+  <title id="title">RowScope</title>
+  <desc id="description">RowScope wordmark and a stylized table with a histogram on a midnight black and blue background.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1b2b3f"/></pattern>
+    <linearGradient id="fade"><stop stop-color="#0b1018"/><stop offset="60%" stop-color="#0b1018" stop-opacity=".1"/><stop offset="100%" stop-color="#0b1018" stop-opacity=".05"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="328" rx="19" fill="#0b1018" stroke="#263952" stroke-width="2"/>
+  <rect x="475" y="12" width="714" height="306" rx="16" fill="url(#grid)" opacity=".8"/>
+  <path d="M471 12H1188V318H471z" fill="url(#fade)"/>
+  <rect x="63" y="42" width="34" height="34" rx="8" fill="#1a2c41" stroke="#355071"/>
+  <path d="M72 50h16v18H72zm0 6h16m-16 6h16m-10-12v18m5-18v18" fill="none" stroke="#a2caff" stroke-width="1.25" stroke-linejoin="round"/>
+  <text x="109" y="63" fill="#94aac9" font-family="ui-monospace,monospace" font-size="12" letter-spacing="3">ONCILLA LAB / 01</text>
+  <text x="57" y="167" fill="#edf4ff" font-family="system-ui,sans-serif" font-size="79" font-weight="720" letter-spacing="-5">RowScope<tspan fill="#99caff">.</tspan></text>
+  <text x="65" y="213" fill="#a9bfdb" font-family="system-ui,sans-serif" font-size="19">A local workbench for CSV files.</text>
+  <path d="M64 252h409" stroke="#2b415b"/>
+  <text x="65" y="277" fill="#8ba9ca" font-family="ui-monospace,monospace" font-size="11" letter-spacing="2">IMPORT • INSPECT • FILTER • EXPORT</text>
+  <rect x="597" y="65" width="537" height="200" rx="11" fill="#101825" stroke="#3a5374"/>
+  <path d="M597 102h537m-174 0v163m-363-40h363m-363-31h363m-363-31h363m-363-31h363m-280-30v163m83-163v163m58-163v163" fill="none" stroke="#283c55"/>
+  <g fill="#89adcf">
+    <circle cx="615" cy="83" r="3"/><circle cx="626" cy="83" r="3"/><circle cx="637" cy="83" r="3"/>
+    <rect x="614" y="113" width="35" height="6" rx="2"/><rect x="692" y="113" width="44" height="6" rx="2"/><rect x="776" y="113" width="32" height="6" rx="2"/><rect x="836" y="113" width="36" height="6" rx="2"/>
+  </g>
+  <rect x="820" y="132" width="140" height="123" fill="#152942" opacity=".8"/>
+  <g font-family="ui-monospace,monospace" font-size="10" fill="#b9c9de">
+    <text x="614" y="152">OR-1042</text><text x="692" y="152">Paper</text><text x="776" y="152">128</text><text x="836" y="152">4612.80</text>
+    <text x="614" y="183">OR-1043</text><text x="692" y="183">Optics</text><text x="776" y="183">64</text><text x="836" y="183">2976.00</text>
+    <text x="614" y="214">OR-1044</text><text x="692" y="214">Tools</text><text x="776" y="214">42</text><text x="836" y="214">1638.00</text>
+    <text x="614" y="245">OR-1045</text><text x="692" y="245">Audio</text><text x="776" y="245">96</text><text x="836" y="245">3744.00</text>
+  </g>
+  <text x="976" y="125" fill="#9dbde3" font-family="ui-monospace,monospace" font-size="9" letter-spacing="1.5">DISTRIBUTION</text>
+  <path d="M976 145h143m-143 24h143m-143 23h143m-143 24h143m-143 23h143" fill="none" stroke="#2c3d58"/>
+  <g fill="#4a78b0" stroke="#729dcc">
+    <path d="M981 239v-41h16v41zm20 0v-62h16v62zm20 0v-45h16v45zm20 0v-85h16v85zm20 0v-71h16v71zm20 0v-29h16v29zm20 0v-48h16v48z"/>
+  </g>
+  <rect x="595" y="284" width="111" height="22" rx="4" fill="#132336" stroke="#293e5b"/>
+  <text x="606" y="298" fill="#a2c9f3" font-family="ui-monospace,monospace" font-size="10" letter-spacing="1">NO UPLOADS</text>
+  <text x="1067" y="298" fill="#728eaf" font-family="ui-monospace,monospace" font-size="10" letter-spacing="1">CSV / TSV</text>
+</svg>

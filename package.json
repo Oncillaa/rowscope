@@ -1,0 +1,10 @@
+{
+  "name": "rowscope",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local-first CSV workbench for inspection, filtering and safe-subset export.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}

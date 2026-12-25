@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+  <meta name="description" content="Inspect, filter and export CSV files in a private local workspace. No upload or sign-in.">
+  <meta name="theme-color" content="#0b1018">
+  <title>RowScope · Local CSV explorer</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <svg class="symbol-set" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 32 32"><rect x="3.5" y="5.5" width="25" height="21" rx="3"/><path d="M4 13h24M4 19h24M12 6v20M20 6v20"/><path class="filled" d="M13 14h6v4h-6z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6zM14 3.5v4.5h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-columns" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M10 5v14m4-14v14"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 5v15h16M8 16v-3m5 3V9m5 7V6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 8 4-8 4-8-4 8-4Zm-8 8 8 4 8-4M4 16l8 4 8-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3m-3 4v2"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 16v4h14v-4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 16v4h14v-4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="i-select" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="m12 4 9 15H3L12 4zm0 6v4m0 2v1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><svg class="logo"><use href="#i-mark"/></svg><strong>RowScope<span>.</span></strong></div>
+      <span class="top-divider"></span>
+      <span class="header-caption">CSV EXPLORER</span>
+      <div class="top-actions">
+        <span class="local-status"><i></i> LOCAL SESSION</span>
+        <button id="language" type="button" class="button secondary language-button" aria-label="Switch to Russian" title="Русский">RU</button>
+        <button id="demo-button" class="button secondary" type="button">Load demo</button>
+        <button id="import-button" class="button primary" type="button"><svg class="icon"><use href="#i-up"/></svg>Import CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="workspace">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <div class="eyebrow"><span class="eyemark"></span> DATA WORKBENCH <span class="slash">//</span> 01</div>
+        <h1 id="title">CSV workbench</h1>
+        <p>Inspect, clean up, and export your data. Nothing leaves this browser.</p>
+      </div>
+      <div class="source-stamp">
+        <div class="file-icon"><svg class="icon"><use href="#i-file"/></svg></div>
+        <div class="source-name"><span id="source-kind">SYNTHETIC SAMPLE</span><strong id="source-name">orbit-orders.csv</strong></div>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Dataset summary">
+      <div class="metric">
+        <span class="metric-title"><svg class="icon"><use href="#i-layers"/></svg> RECORDS</span>
+        <strong id="stat-rows">—</strong><small>data rows</small>
+      </div>
+      <div class="metric">
+        <span class="metric-title"><svg class="icon"><use href="#i-columns"/></svg> SCHEMA</span>
+        <strong id="stat-columns">—</strong><small>columns</small>
+      </div>
+      <button id="metric-empty" class="metric metric-button" data-quality="empty" type="button" aria-pressed="false" title="Show rows containing empty cells">
+        <span class="metric-title"><svg class="icon"><use href="#i-warn"/></svg> EMPTY CELLS</span>
+        <strong id="stat-empty">—</strong><small id="stat-empty-desc">in the dataset</small>
+      </button>
+      <button id="metric-duplicate" class="metric metric-button" data-quality="duplicate" type="button" aria-pressed="false" title="Show subsequent exact duplicate rows">
+        <span class="metric-title"><svg class="icon"><use href="#i-layers"/></svg> DUPLICATE ROWS</span>
+        <strong id="stat-duplicate">—</strong><small>after the first copy</small>
+      </button>
+      <button id="metric-uneven" class="metric metric-button metric-last" data-quality="uneven" type="button" aria-pressed="false" title="Show rows with an unexpected number of fields">
+        <span class="metric-title"><svg class="icon"><use href="#i-warn"/></svg> ROW WIDTH</span>
+        <strong id="stat-uneven">—</strong><small>uneven records</small>
+      </button>
+    </section>
+
+    <div class="work-area">
+      <section class="surface table-surface" aria-labelledby="table-heading">
+        <div class="panel-top">
+          <div class="panel-title"><span class="panel-icon"><svg class="icon"><use href="#i-columns"/></svg></span><div><h2 id="table-heading">Data grid</h2><p id="grid-meta">Loading sample</p></div></div>
+          <div class="grid-actions">
+            <button id="export-button" class="button secondary compact" type="button"><svg class="icon"><use href="#i-down"/></svg>Export</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <label class="search"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search values…" aria-label="Search data"></label>
+          <label class="select search-scope"><span class="sr-only">Search column</span><select id="search-column"><option value="-1">All columns</option></select><svg class="icon"><use href="#i-select"/></svg></label>
+          <label class="select quality-scope"><span class="sr-only">Row quality filter</span>
+            <select id="quality">
+              <option value="all">All rows</option><option value="empty">Empty cells</option><option value="duplicate">Duplicates</option><option value="uneven">Uneven width</option><option value="clean">Clean rows</option>
+            </select><svg class="icon"><use href="#i-select"/></svg>
+          </label>
+          <button id="reset-filters" class="quiet" type="button" hidden>Reset</button>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Data grid, scrollable">
+          <table>
+            <caption class="sr-only">CSV values. Use the column heading buttons to sort.</caption>
+            <thead id="thead"></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+          <div class="empty-state" id="empty-view" hidden><strong>No matching rows.</strong><p>Change your search or quality filter.</p><button class="button secondary compact" id="empty-reset" type="button">Clear filters</button></div>
+        </div>
+        <p id="scroll-hint" class="scroll-hint" hidden>Swipe or scroll to see more columns.</p>
+        <div class="grid-footer">
+          <div class="paging-meta"><span id="page-range">—</span><button class="quiet clear-selection" id="clear-selection" type="button" hidden></button></div>
+          <div class="paging">
+            <label class="select page-size"><span class="sr-only">Rows per page</span><select id="page-size"><option value="9">9 per page</option><option value="18">18 per page</option><option value="36">36 per page</option></select><svg class="icon"><use href="#i-select"/></svg></label>
+            <button id="prev" class="icon-button" title="Previous page" aria-label="Previous page" type="button"><svg class="icon"><use href="#i-left"/></svg></button>
+            <button id="next" class="icon-button" title="Next page" aria-label="Next page" type="button"><svg class="icon"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="surface profile-surface" aria-labelledby="profile-heading">
+        <div class="panel-top">
+          <div class="panel-title"><span class="panel-icon tinted"><svg class="icon"><use href="#i-bars"/></svg></span><div><h2 id="profile-heading">Column profile</h2><p id="profile-meta">Current filtered rows</p></div></div>
+        </div>
+        <div class="profile-body">
+          <label class="field-label" for="profile-column">INSPECT COLUMN</label>
+          <div class="select profile-pick"><select id="profile-column"></select><svg class="icon"><use href="#i-select"/></svg></div>
+          <div class="profile-tags"><span class="tag" id="column-kind">Number</span><span class="profile-count" id="column-count">—</span></div>
+          <div class="profile-stats">
+            <div><span>Distinct</span><strong id="column-distinct">—</strong></div>
+            <div><span>Empty</span><strong id="column-empty">—</strong></div>
+          </div>
+          <div class="distribution">
+            <div class="chart-heading"><h3 id="chart-name">Distribution</h3><span id="chart-unit">COUNT</span></div>
+            <div id="chart"></div>
+            <p id="chart-note"></p>
+          </div>
+          <dl id="numbers" class="numerics" hidden>
+            <div><dt>Minimum</dt><dd id="number-min">—</dd></div>
+            <div><dt>Average</dt><dd id="number-mean">—</dd></div>
+            <div><dt>Maximum</dt><dd id="number-max">—</dd></div>
+          </dl>
+        </div>
+      </section>
+    </div>
+
+    <footer class="privacy"><svg class="icon"><use href="#i-lock"/></svg><span>Data stays in this tab’s memory. Reloading starts with the sample.</span><span class="privacy-limit">5 MiB · 20,000 rows max</span></footer>
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+    <div id="toast" class="toast" hidden></div>
+    <noscript><p class="notice">RowScope needs JavaScript to process CSV locally.</p></noscript>
+  </main>
+
+  <dialog id="record-dialog" aria-labelledby="record-title">
+    <div class="dialog-wrap">
+      <header class="dialog-top">
+        <div><span class="field-label">RECORD DETAIL</span><h2 id="record-title">Row</h2></div>
+        <button class="icon-button" type="button" data-close="record-dialog" aria-label="Close record"><svg class="icon"><use href="#i-close"/></svg></button>
+      </header>
+      <p class="dialog-note" id="record-detail"></p>
+      <dl class="record-list" id="record-values"></dl>
+    </div>
+  </dialog>
+
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <div class="dialog-wrap">
+      <header class="dialog-top">
+        <div><span class="field-label">LOCAL INPUT</span><h2 id="import-title">Import CSV</h2></div>
+        <button class="icon-button" type="button" data-close="import-dialog" aria-label="Close import"><svg class="icon"><use href="#i-close"/></svg></button>
+      </header>
+      <label id="drop-zone" class="drop-zone" for="csv-file">
+        <svg class="icon"><use href="#i-up"/></svg><strong id="file-choice">Choose a file or drop it here</strong><span>UTF-8 CSV or TSV · up to 5 MiB</span>
+      </label>
+      <input id="csv-file" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" class="sr-only">
+      <label class="paste-label"><span class="field-label">OR PASTE CSV TEXT</span><textarea id="paste" rows="5" placeholder="id,value&#10;1,Example" spellcheck="false"></textarea></label>
+      <div class="dialog-options">
+        <label><span class="field-label">DELIMITER</span><span class="select"><select id="delimiter"><option value="auto">Auto-detect</option><option value="comma">Comma</option><option value="semicolon">Semicolon</option><option value="tab">Tab</option><option value="pipe">Pipe</option></select><svg class="icon"><use href="#i-select"/></svg></span></label>
+        <label class="check-line"><input id="has-header" type="checkbox" checked> First row is header</label>
+      </div>
+      <div id="import-error" class="dialog-error" role="alert" hidden></div>
+      <div class="dialog-actions">
+        <button class="button secondary" type="button" data-close="import-dialog">Cancel</button>
+        <button class="button primary" id="run-import" type="button">Open dataset</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <div class="dialog-wrap">
+      <header class="dialog-top">
+        <div><span class="field-label">LOCAL OUTPUT</span><h2 id="export-title">Export rows</h2></div>
+        <button class="icon-button" type="button" data-close="export-dialog" aria-label="Close export"><svg class="icon"><use href="#i-close"/></svg></button>
+      </header>
+      <fieldset class="export-scope">
+        <legend class="field-label">ROW SCOPE</legend>
+        <label><input id="export-selected" type="radio" name="scope" value="selected"><span><strong id="export-selected-title">Selected rows</strong><small>Includes selections on other pages or hidden by filters.</small></span></label>
+        <label><input id="export-filtered" type="radio" name="scope" value="filtered"><span><strong id="export-filtered-title">Filtered rows</strong><small>All matching rows, in the current sort order.</small></span></label>
+      </fieldset>
+      <div class="dialog-options">
+        <label><span class="field-label">FORMAT</span><span class="select"><select id="export-format"><option value="csv">Spreadsheet-safe CSV</option><option value="json">Raw JSON</option></select><svg class="icon"><use href="#i-select"/></svg></span></label>
+      </div>
+      <p id="export-note" class="dialog-note">Potential formula values are prefixed with an apostrophe to reduce spreadsheet injection risk.</p>
+      <div class="dialog-actions">
+        <button class="button secondary" type="button" data-close="export-dialog">Cancel</button>
+        <button class="button primary" id="run-export" type="button"><svg class="icon"><use href="#i-down"/></svg>Download</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
