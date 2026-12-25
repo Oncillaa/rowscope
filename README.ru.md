@@ -1,8 +1,9 @@
+![RowScope — Oncilla Digital Archive, illustrative cover](docs/brand/cover.jpg)
+
 <div align="center">
 
 **[Открыть приложение онлайн →](https://oncillaa.github.io/apps/rowscope/)** · [Скачать](https://github.com/Oncillaa/rowscope/releases) · [Все 15 без установки](https://github.com/Oncillaa/oncilla-offline-studio/releases/tag/v1.1.0)
 
-<img src="docs/banner.svg" width="100%" alt="RowScope · Локальная рабочая область для CSV">
 
 [English](README.md) · [Запуск](#запуск) · [Мобильный скриншот](docs/mobile.png) · [MIT](LICENSE)
 
